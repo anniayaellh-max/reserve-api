@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from flask import Flask, jsonify
 from werkzeug.exceptions import HTTPException
 
-from . import db
+from . import auth, db
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -18,6 +18,8 @@ def create_app():
         BASE_DIR / os.environ.get("DATABASE_PATH", "truereserve.db")
     )
     app.teardown_appcontext(db.close_db)
+    app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
+    app.register_blueprint(auth.bp)
 
     @app.get("/api/salud")
     def salud():
