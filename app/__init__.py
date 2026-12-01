@@ -6,7 +6,7 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
 
-from . import auth, db, espacios, usuarios
+from . import auth, db, espacios, registro, usuarios
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -23,6 +23,7 @@ def create_app():
     app.register_blueprint(auth.bp)
     app.register_blueprint(espacios.bp)
     app.register_blueprint(usuarios.bp)
+    app.register_blueprint(registro.bp)
 
     # Solo el frontend configurado puede llamar a la API con la cookie de sesion.
     origenes = os.environ.get("FRONTEND_ORIGIN", "http://localhost:3000").split(",")
