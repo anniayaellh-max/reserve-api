@@ -115,7 +115,7 @@ def crear():
 
 
 @bp.delete("/espacios/<int:id_espacio>")
-@rol_requerido()
+@rol_requerido("Administrador")
 def eliminar(id_espacio):
     espacio = espacio_del_negocio(id_espacio)
     if espacio is None:
