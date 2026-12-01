@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS reserva (
     telefono_cliente TEXT NOT NULL,
     cantidad_personas INTEGER NOT NULL,
     fecha_estado_checkin TEXT NOT NULL,
-    fecha_estado_checkout TEXT NOT NULL,
+    fecha_estado_checkout TEXT,
     estado_reserva TEXT NOT NULL,
     FOREIGN KEY (id_espacio) REFERENCES espacio(id_espacio),
     FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
