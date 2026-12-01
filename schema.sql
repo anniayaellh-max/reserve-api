@@ -1,4 +1,4 @@
-PRAGMA foreing_keys = ON;
+PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS negocio(
     id_negocio INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT NOT NULL,
@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS negocio(
     telefono TEXT NOT NULL
 );
 
-CREATE TABlE IF NOT EXISTS usuario (
+CREATE TABLE IF NOT EXISTS usuario (
     id_usuario INTEGER PRIMARY KEY AUTOINCREMENT,
     id_negocio INTEGER NOT NULL,
     nombre TEXT NOT NULL,
@@ -16,7 +16,7 @@ CREATE TABlE IF NOT EXISTS usuario (
     contrasena TEXT NOT NULL,
     rol TEXT NOT NULL,
     estado TEXT NOT NULL,
-    FOREING KEY (id_negocio) REFERENCES negocio(id_negocio)
+    FOREIGN KEY (id_negocio) REFERENCES negocio(id_negocio)
 );
 
 CREATE TABLE IF NOT EXISTS espacio (
