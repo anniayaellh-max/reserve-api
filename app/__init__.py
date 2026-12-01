@@ -3,9 +3,10 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify
+from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
 
-from . import auth, db
+from . import auth, db, espacios, usuarios
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -20,6 +21,12 @@ def create_app():
     app.teardown_appcontext(db.close_db)
     app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
     app.register_blueprint(auth.bp)
+    app.register_blueprint(espacios.bp)
+    app.register_blueprint(usuarios.bp)
+
+    # Solo el frontend configurado puede llamar a la API con la cookie de sesion.
+    origenes = os.environ.get("FRONTEND_ORIGIN", "http://localhost:3000").split(",")
+    CORS(app, resources={r"/api/*": {"origins": origenes}}, supports_credentials=True)
 
     @app.get("/api/salud")
     def salud():

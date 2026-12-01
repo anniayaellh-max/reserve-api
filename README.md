@@ -1,0 +1,25 @@
+# True-Reserve API (Flask + SQLite)
+
+```powershell
+uv venv; .venv\Scripts\activate          # o: python -m venv .venv
+pip install -r requirements.txt
+copy .env.example .env                    # y cambia SECRET_KEY
+python seed.py                            # crea truereserve.db con datos de prueba
+flask --app app run                       # http://localhost:5000
+```
+
+Usuarios demo: `admin@truereserve.cl / admin123`, `trabajador@truereserve.cl / trabajo123`.
+
+| Método | Ruta | Acceso |
+|---|---|---|
+| POST | /api/auth/registro, /api/auth/login, /api/auth/logout | público |
+| GET | /api/auth/yo | sesión |
+| GET | /api/publico/espacios | público (visitante) |
+| GET, POST | /api/espacios | sesión |
+| DELETE | /api/espacios/:id | sesión |
+| POST | /api/espacios/:id/checkin, /api/espacios/:id/checkout | sesión |
+| PATCH | /api/reservas/:id | sesión |
+| GET, POST | /api/usuarios | Administrador |
+| PATCH, DELETE | /api/usuarios/:id/estado, /api/usuarios/:id | Administrador |
+
+El negocio, el usuario y el rol salen siempre de la sesión (`g.usuario`), nunca del cliente.
