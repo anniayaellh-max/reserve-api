@@ -19,7 +19,12 @@ def create_app():
         BASE_DIR / os.environ.get("DATABASE_PATH", "truereserve.db")
     )
     app.teardown_appcontext(db.close_db)
-    app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
+    app.config.update(
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        # En Render (HTTPS) la cookie de sesion solo viaja cifrada: COOKIE_SECURE=1
+        SESSION_COOKIE_SECURE=os.environ.get("COOKIE_SECURE") == "1",
+    )
     app.register_blueprint(auth.bp)
     app.register_blueprint(espacios.bp)
     app.register_blueprint(usuarios.bp)

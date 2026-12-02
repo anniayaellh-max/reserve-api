@@ -25,3 +25,18 @@ Si no se definen, `seed.py` genera contraseñas aleatorias y las muestra una sol
 | PATCH, DELETE | /api/usuarios/:id/estado, /api/usuarios/:id | Administrador |
 
 El negocio, el usuario y el rol salen siempre de la sesión (`g.usuario`), nunca del cliente.
+
+## Despliegue en Render
+
+Web Service (Python), raíz del repositorio:
+
+| Campo | Valor |
+|---|---|
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `python seed.py && gunicorn "app:create_app()" --bind 0.0.0.0:$PORT` |
+
+Variables de entorno: `SECRET_KEY` (texto largo aleatorio), `DEMO_ADMIN_PASSWORD`,
+`DEMO_TRABAJADOR_PASSWORD`, `COOKIE_SECURE=1` y `FRONTEND_ORIGIN` (URL de la web).
+
+Nota: en el plan gratis el disco no es permanente; la base SQLite se vuelve a crear
+con `seed.py` cada vez que el servicio se reinicia o se despliega.
