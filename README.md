@@ -26,17 +26,14 @@ Si no se definen, `seed.py` genera contraseñas aleatorias y las muestra una sol
 
 El negocio, el usuario y el rol salen siempre de la sesión (`g.usuario`), nunca del cliente.
 
-## Despliegue en Render
+## Despliegue en Vercel
 
-Web Service (Python), raíz del repositorio:
-
-| Campo | Valor |
-|---|---|
-| Build Command | `pip install -r requirements.txt` |
-| Start Command | `python seed.py && gunicorn "app:create_app()" --bind 0.0.0.0:$PORT` |
+Proyecto de Vercel con este repositorio (Vercel detecta Flask por `requirements.txt`
+y usa la variable `app` de `index.py`). No requiere Build/Start Command.
 
 Variables de entorno: `SECRET_KEY` (texto largo aleatorio), `DEMO_ADMIN_PASSWORD`,
-`DEMO_TRABAJADOR_PASSWORD`, `COOKIE_SECURE=1` y `FRONTEND_ORIGIN` (URL de la web).
+`DEMO_TRABAJADOR_PASSWORD` y `COOKIE_SECURE=1`.
 
-Nota: en el plan gratis el disco no es permanente; la base SQLite se vuelve a crear
-con `seed.py` cada vez que el servicio se reinicia o se despliega.
+**Base de datos de prueba:** en Vercel la base SQLite se crea en `/tmp` con `seed.py`
+cada vez que la función arranca, así que los datos se reinician. A futuro se puede
+migrar a PostgreSQL cambiando la conexión en `app/db.py`.
