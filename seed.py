@@ -3,6 +3,7 @@
 Uso: python seed.py   (borra y vuelve a crear la base indicada en DATABASE_PATH)
 """
 import os
+import secrets
 import sqlite3
 from pathlib import Path
 
@@ -26,9 +27,18 @@ cur.execute(
 )
 negocio = cur.lastrowid
 
+# Las contrasenas demo NO van en el codigo: se leen del .env (que no se sube a GitHub).
+# Si no estan definidas, se genera una aleatoria y se muestra solo en esta terminal.
+def clave_demo(variable):
+    return os.environ.get(variable) or secrets.token_urlsafe(12)
+
+
+clave_admin = clave_demo("DEMO_ADMIN_PASSWORD")
+clave_trabajador = clave_demo("DEMO_TRABAJADOR_PASSWORD")
+
 for nombre, rut, correo, clave, rol in [
-    ("Camila Soto", "18.456.789-2", "admin@truereserve.cl", "admin123", "Administrador"),
-    ("Diego Rojas", "19.123.456-7", "trabajador@truereserve.cl", "trabajo123", "Trabajador"),
+    ("Camila Soto", "18.456.789-2", "admin@truereserve.cl", clave_admin, "Administrador"),
+    ("Diego Rojas", "19.123.456-7", "trabajador@truereserve.cl", clave_trabajador, "Trabajador"),
 ]:
     cur.execute(
         """INSERT INTO usuario (id_negocio, nombre, rut, correo, contrasena, rol, estado)
@@ -55,4 +65,8 @@ for codigo, capacidad, precio, duracion, horario in [("LAN-01", 6, 25000, "1 h 3
 conn.commit()
 conn.close()
 print(f"Base reiniciada en {DB_PATH.name}")
-print("Usuarios demo: admin@truereserve.cl / admin123 · trabajador@truereserve.cl / trabajo123")
+print("Usuarios demo creados: admin@truereserve.cl y trabajador@truereserve.cl")
+if not os.environ.get("DEMO_ADMIN_PASSWORD") or not os.environ.get("DEMO_TRABAJADOR_PASSWORD"):
+    print("Contrasenas generadas (guardalas, no se vuelven a mostrar):")
+    print(f"  admin@truereserve.cl      -> {clave_admin}")
+    print(f"  trabajador@truereserve.cl -> {clave_trabajador}")

@@ -8,7 +8,9 @@ python seed.py                            # crea truereserve.db con datos de pru
 flask --app app run                       # http://localhost:5000
 ```
 
-Usuarios demo: `admin@truereserve.cl / admin123`, `trabajador@truereserve.cl / trabajo123`.
+Usuarios demo: `admin@truereserve.cl` y `trabajador@truereserve.cl`. Sus contraseñas se
+definen en `.env` (`DEMO_ADMIN_PASSWORD`, `DEMO_TRABAJADOR_PASSWORD`), que no se sube a GitHub.
+Si no se definen, `seed.py` genera contraseñas aleatorias y las muestra una sola vez en la terminal.
 
 | Método | Ruta | Acceso |
 |---|---|---|
