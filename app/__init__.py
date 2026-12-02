@@ -29,6 +29,16 @@ def create_app():
     origenes = os.environ.get("FRONTEND_ORIGIN", "http://localhost:3000").split(",")
     CORS(app, resources={r"/api/*": {"origins": origenes}}, supports_credentials=True)
 
+    # Cabeceras de seguridad (OWASP ZAP). La API solo devuelve JSON, asi que la CSP
+    # no permite cargar nada ni que sus respuestas se muestren dentro de un iframe.
+    @app.after_request
+    def cabeceras_seguridad(resp):
+        resp.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+        resp.headers["X-Frame-Options"] = "DENY"
+        resp.headers["X-Content-Type-Options"] = "nosniff"
+        resp.headers["Referrer-Policy"] = "no-referrer"
+        return resp
+
     @app.get("/api/salud")
     def salud():
         return jsonify({"estado": "ok"})
